@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>备忘提醒钟</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⏰ 备忘提醒钟</h1>
+            <p class="subtitle">记下来，到点提醒你，再也不会忘事啦</p>
+        </header>
+
+        <!-- 输入区域 -->
+        <section class="input-section">
+            <h2>✏️ 添加新提醒</h2>
+            <form id="reminderForm">
+                <div class="form-group">
+                    <label for="title">标题 *</label>
+                    <input type="text" id="title" placeholder="比如：吃药、交作业" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="content">详细内容</label>
+                    <textarea id="content" rows="3" placeholder="写点备注，到点会一起显示出来~"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="remindTime">提醒时间 *</label>
+                        <input type="datetime-local" id="remindTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="repeat">重复</label>
+                        <select id="repeat">
+                            <option value="once">仅一次</option>
+                            <option value="daily">每天</option>
+                            <option value="weekly">每周</option>
+                            <option value="monthly">每月</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn primary-btn">✅ 保存提醒</button>
+            </form>
+        </section>
+
+        <!-- 提醒列表 -->
+        <section class="list-section">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="pending">待办事项</button>
+                <button class="tab-btn" data-tab="completed">已完成</button>
+            </div>
+
+            <div id="pendingList" class="reminder-list active-tab">
+                <p class="empty-tip">暂无待办事项，快去添加一个吧~</p>
+            </div>
+
+            <div id="completedList" class="reminder-list">
+                <p class="empty-tip">暂无已完成事项</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- 提醒弹窗 -->
+    <div id="alertModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>🔔 时间到！</h3>
+            <h4 id="modalTitle"></h4>
+            <p id="modalContent"></p>
+            <button id="closeModal" class="btn primary-btn">知道了</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
