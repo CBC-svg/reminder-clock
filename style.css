@@ -1,0 +1,269 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+:root {
+    --primary: #409eff;
+    --success: #67c23a;
+    --danger: #f56c6c;
+    --gray: #909399;
+    --light-gray: #f5f7fa;
+    --white: #ffffff;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    background: linear-gradient(135deg, #e6f0fa 0%, #f0f7ff 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-top: 20px;
+}
+
+header h1 {
+    color: var(--primary);
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--gray);
+    font-size: 0.95rem;
+}
+
+section {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+h2 {
+    font-size: 1.15rem;
+    color: #303133;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.form-row .form-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: #606266;
+    font-size: 0.9rem;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dcdfe6;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: border 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: opacity 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    width: 100%;
+}
+
+.success-btn {
+    background: var(--success);
+    color: white;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.danger-btn {
+    background: var(--danger);
+    color: white;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.edit-btn {
+    background: #e6a23c;
+    color: white;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    background: var(--light-gray);
+    color: #606266;
+    padding: 8px 20px;
+}
+
+.tab-btn.active {
+    background: var(--primary);
+    color: white;
+}
+
+.reminder-list {
+    display: none;
+}
+
+.reminder-list.active-tab {
+    display: block;
+}
+
+.empty-tip {
+    text-align: center;
+    color: var(--gray);
+    padding: 30px;
+    font-size: 0.95rem;
+}
+
+.reminder-item {
+    padding: 15px;
+    border: 1px solid #ebeef5;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    transition: background 0.2s;
+}
+
+.reminder-item:hover {
+    background: #fafafa;
+}
+
+.reminder-item.completed {
+    opacity: 0.6;
+}
+
+.reminder-item.completed h3 {
+    text-decoration: line-through;
+}
+
+.reminder-item h3 {
+    font-size: 1rem;
+    color: #303133;
+    margin-bottom: 5px;
+}
+
+.reminder-item p.desc {
+    font-size: 0.9rem;
+    color: #606266;
+    margin-bottom: 8px;
+}
+
+.reminder-item p.time {
+    font-size: 0.85rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.reminder-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* 弹窗 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    animation: modalPop 0.3s ease;
+}
+
+@keyframes modalPop {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-content h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.modal-content h4 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #303133;
+}
+
+.modal-content p {
+    color: #606266;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+@media (max-width: 500px) {
+    body { padding: 10px; }
+    section { padding: 18px; }
+    .form-row { flex-direction: column; }
+}
